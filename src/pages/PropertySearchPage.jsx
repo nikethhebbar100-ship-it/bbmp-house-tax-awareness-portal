@@ -135,7 +135,7 @@ export default function PropertySearchPage() {
 
             <div className="sample-chips">
               <span>Quick test sample IDs:</span>
-              {SAMPLE_IDS.map((id) => (
+              {(sampleList.length > 0 ? sampleList.map((p) => p.property_id) : SAMPLE_IDS).map((id) => (
                 <button
                   key={id}
                   type="button"

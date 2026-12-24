@@ -47,6 +47,13 @@ export default function AdminPage() {
 
   const [dataLoading, setDataLoading] = useState(false);
   const [dataError, setDataError] = useState('');
+  const [actionBusy, setActionBusy] = useState(false);
+  const [actionMsg, setActionMsg] = useState('');
+  const [actionErr, setActionErr] = useState('');
+  const [newPropId, setNewPropId] = useState('');
+  const [newOwner, setNewOwner] = useState('');
+  const [newYear, setNewYear] = useState('2026–27');
+  const [newTax, setNewTax] = useState('');
   const [properties, setProperties] = useState([]);
   const [payments, setPayments] = useState([]);
   const [surveys, setSurveys] = useState([]);
@@ -164,6 +171,52 @@ export default function AdminPage() {
     setProperties([]);
     setPayments([]);
     setSurveys([]);
+  }
+
+  async function callAdminTool(payload) {
+    if (!session?.access_token) return;
+    setActionBusy(true);
+    setActionMsg('');
+    setActionErr('');
+    try {
+      const res = await fetch('/.netlify/functions/admin-demo-tools', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${session.access_token}`
+        },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        setActionErr(data.message || 'Unable to complete administrator action.');
+        return false;
+      }
+      setActionMsg(data.message || 'Action completed.');
+      await fetchDashboardData();
+      return true;
+    } catch (err) {
+      setActionErr(err.message || 'Network error calling admin tools.');
+      return false;
+    } finally {
+      setActionBusy(false);
+    }
+  }
+
+  async function handleAddProperty(e) {
+    e.preventDefault();
+    const ok = await callAdminTool({
+      action: 'add_property',
+      property_id: newPropId,
+      owner_name: newOwner,
+      assessment_year: newYear,
+      total_tax: Number(newTax)
+    });
+    if (ok) {
+      setNewPropId('');
+      setNewOwner('');
+      setNewTax('');
+    }
   }
 
   const stats = useMemo(() => {
@@ -365,6 +418,104 @@ export default function AdminPage() {
                     <BarChartCard title="Survey: Property Tax Awareness" items={stats.awarenessChart} />
                   </div>
 
+                  {/* Demo Controls: Reset Balances & Add Sample Property */}
+                  <div className="card" style={{ marginBottom: '1.75rem', borderColor: 'var(--blue-600)' }}>
+                    <div
+                      style={{
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        gap: '0.75rem',
+                        marginBottom: '1rem'
+                      }}
+                    >
+                      <div>
+                        <h3 style={{ margin: '0 0 0.25rem' }}>Demo Controls (Repeat Demonstrations)</h3>
+                        <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--slate-600)' }}>
+                          Reset sample property balances back to unpaid (while keeping transaction
+                          history intact) or add a new sample property for live demos.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        className="btn btn-primary btn-sm"
+                        disabled={actionBusy}
+                        onClick={() => callAdminTool({ action: 'reset_balances', property_id: 'ALL' })}
+                      >
+                        {actionBusy ? 'Working...' : '↻ Reset All Sample Balances'}
+                      </button>
+                    </div>
+
+                    {actionMsg && <div className="alert alert-success">{actionMsg}</div>}
+                    {actionErr && <div className="alert alert-danger">{actionErr}</div>}
+
+                    <form
+                      onSubmit={handleAddProperty}
+                      style={{
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))',
+                        gap: '0.75rem',
+                        alignItems: 'end',
+                        paddingTop: '0.75rem',
+                        borderTop: '1px solid var(--slate-200)'
+                      }}
+                    >
+                      <div>
+                        <label className="form-label" htmlFor="new-prop-id">New Sample ID</label>
+                        <input
+                          id="new-prop-id"
+                          type="text"
+                          className="form-input"
+                          placeholder="DEMO10004"
+                          value={newPropId}
+                          onChange={(e) => setNewPropId(e.target.value)}
+                          required
+                        />
+                      </div>
+                      <div>
+                        <label className="form-label" htmlFor="new-owner">Owner Name</label>
+                        <input
+                          id="new-owner"
+                          type="text"
+                          className="form-input"
+                          placeholder="Meera Nair"
+                          value={newOwner}
+                          onChange={(e) => setNewOwner(e.target.value)}
+                          required
+                        />
+                      </div>
+                      <div>
+                        <label className="form-label" htmlFor="new-year">Assessment Year</label>
+                        <input
+                          id="new-year"
+                          type="text"
+                          className="form-input"
+                          value={newYear}
+                          onChange={(e) => setNewYear(e.target.value)}
+                          required
+                        />
+                      </div>
+                      <div>
+                        <label className="form-label" htmlFor="new-tax">Sample Tax (₹)</label>
+                        <input
+                          id="new-tax"
+                          type="number"
+                          min="1"
+                          step="1"
+                          className="form-input"
+                          placeholder="2800"
+                          value={newTax}
+                          onChange={(e) => setNewTax(e.target.value)}
+                          required
+                        />
+                      </div>
+                      <button type="submit" className="btn btn-secondary" disabled={actionBusy}>
+                        + Add Sample Property
+                      </button>
+                    </form>
+                  </div>
+
                   {/* Table 1: Property Records */}
                   <div className="card" style={{ marginBottom: '1.75rem' }}>
                     <h3 style={{ marginTop: 0 }}>1. Sample Property Records</h3>
@@ -378,6 +529,7 @@ export default function AdminPage() {
                             <th>Total Tax</th>
                             <th>Amount Paid</th>
                             <th>Outstanding Balance</th>
+                            <th>Demo Action</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -389,6 +541,27 @@ export default function AdminPage() {
                               <td>{formatCurrency(p.total_tax)}</td>
                               <td>{formatCurrency(p.amount_paid)}</td>
                               <td>{formatCurrency(p.outstanding_balance)}</td>
+                              <td>
+                                {Number(p.outstanding_balance) < Number(p.total_tax) ? (
+                                  <button
+                                    type="button"
+                                    className="btn btn-secondary btn-sm"
+                                    disabled={actionBusy}
+                                    onClick={() =>
+                                      callAdminTool({
+                                        action: 'reset_balances',
+                                        property_id: p.property_id
+                                      })
+                                    }
+                                  >
+                                    Reset Balance
+                                  </button>
+                                ) : (
+                                  <span style={{ color: 'var(--slate-500)', fontSize: '0.82rem' }}>
+                                    Ready for demo
+                                  </span>
+                                )}
+                              </td>
                             </tr>
                           ))}
                         </tbody>

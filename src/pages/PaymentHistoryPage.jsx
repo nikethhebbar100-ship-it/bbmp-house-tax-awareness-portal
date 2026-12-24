@@ -15,6 +15,7 @@ export default function PaymentHistoryPage() {
   const [error, setError] = useState('');
   const [transactions, setTransactions] = useState([]);
   const [propertiesMap, setPropertiesMap] = useState({});
+  const filterOptions = ['ALL', ...Object.keys(propertiesMap).sort()];
 
   async function loadHistory(filterProp) {
     if (!isSupabaseConfigured || !supabase) {
@@ -93,7 +94,7 @@ export default function PaymentHistoryPage() {
                 <strong style={{ fontSize: '0.9rem', marginRight: '0.25rem' }}>
                   Filter by Sample Property:
                 </strong>
-                {PROPERTY_FILTERS.map((prop) => (
+                {filterOptions.map((prop) => (
                   <button
                     key={prop}
                     type="button"

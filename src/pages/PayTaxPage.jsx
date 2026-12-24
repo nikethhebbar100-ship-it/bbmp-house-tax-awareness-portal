@@ -54,6 +54,21 @@ export default function PayTaxPage() {
   const [submitError, setSubmitError] = useState('');
   const [txResult, setTxResult] = useState(null);
 
+  const [sampleProperties, setSampleProperties] = useState([]);
+
+  async function loadSampleDirectory() {
+    if (!isSupabaseConfigured || !supabase) return;
+    const { data } = await supabase
+      .from('properties')
+      .select('property_id, outstanding_balance')
+      .order('property_id', { ascending: true });
+    if (data) setSampleProperties(data);
+  }
+
+  useEffect(() => {
+    loadSampleDirectory();
+  }, []);
+
   async function lookupProperty(targetId) {
     const cleanId = (targetId ?? searchInput).trim().toUpperCase();
     setPropError('');
@@ -146,6 +161,7 @@ export default function PayTaxPage() {
       setLatestPayment(payload.payment);
       setTxResult(payload);
       setCheckoutOpen(false);
+      loadSampleDirectory();
     } catch (err) {
       setSubmitError(
         err.message ||
@@ -211,20 +227,39 @@ export default function PayTaxPage() {
             </form>
             <div className="sample-chips">
               <span>Sample IDs:</span>
-              {SAMPLE_IDS.map((id) => (
+              {(sampleProperties.length > 0
+                ? sampleProperties
+                : SAMPLE_IDS.map((id) => ({ property_id: id, outstanding_balance: null }))
+              ).map((item) => (
                 <button
-                  key={id}
+                  key={item.property_id}
                   type="button"
                   className="chip-btn"
                   onClick={() => {
-                    setSearchInput(id);
-                    lookupProperty(id);
+                    setSearchInput(item.property_id);
+                    lookupProperty(item.property_id);
                   }}
                 >
-                  {id}
+                  {item.property_id}
+                  {item.outstanding_balance !== null
+                    ? Number(item.outstanding_balance) > 0
+                      ? ` (${formatCurrency(item.outstanding_balance)} due)`
+                      : ' (Paid)'
+                    : ''}
                 </button>
               ))}
             </div>
+            {sampleProperties.length > 0 &&
+              sampleProperties.every((item) => Number(item.outstanding_balance) <= 0) && (
+                <div className="alert alert-info" style={{ marginTop: '0.85rem', marginBottom: 0 }}>
+                  All sample properties currently show ₹0.00 balance. To run another live payment
+                  demonstration, sign in to the{' '}
+                  <Link to="/admin" style={{ textDecoration: 'underline', fontWeight: 700 }}>
+                    Admin Dashboard
+                  </Link>{' '}
+                  and click <strong>Reset All Sample Balances</strong> or add a new sample property.
+                </div>
+              )}
           </div>
 
           {loadingProp && (
