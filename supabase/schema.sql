@@ -100,13 +100,22 @@ create policy "Allow public read payments"
   to anon, authenticated
   using (true);
 
--- Survey Responses: Anyone can submit a response; only authorized admins can read all responses
+-- Survey Responses: Anyone can submit a validated response; only authorized admins can read all responses
 drop policy if exists "Allow public insert survey" on public.survey_responses;
 create policy "Allow public insert survey"
   on public.survey_responses
   for insert
   to anon, authenticated
-  with check (true);
+  with check (
+    char_length(trim(awareness)) > 0
+    and char_length(trim(payment_knowledge)) > 0
+    and char_length(trim(online_payment_experience)) > 0
+    and preferred_payment_method in ('Online', 'Offline')
+    and char_length(trim(due_date_awareness)) > 0
+    and char_length(trim(penalty_awareness)) > 0
+    and char_length(trim(difficulties)) > 0
+    and char_length(trim(interested_in_learning)) > 0
+  );
 
 drop policy if exists "Allow admin read survey" on public.survey_responses;
 create policy "Allow admin read survey"
@@ -116,7 +125,7 @@ create policy "Allow admin read survey"
   using (
     exists (
       select 1 from public.admin_users au
-      where au.id = auth.uid() and au.role = 'admin'
+      where au.id = (select auth.uid()) and au.role = 'admin'
     )
   );
 
@@ -126,7 +135,7 @@ create policy "Allow user check own admin row"
   on public.admin_users
   for select
   to authenticated
-  using (auth.uid() = id);
+  using ((select auth.uid()) = id);
 
 -- ----------------------------------------------------------------------------
 -- 7. SERVER-SIDE ATOMIC PAYMENT PROCESSING FUNCTION
