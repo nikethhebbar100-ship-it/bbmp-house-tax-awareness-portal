@@ -88,9 +88,9 @@ export default function HomePage() {
         <div className="container hero-grid">
           <div>
             <div className="hero-eyebrow">
-              <span>RNSIT · Dept. of ECE · 3rd Semester Community Project</span>
+              <span>Educational Portal · Digital Tax Awareness &amp; Demo Mode</span>
             </div>
-            <h1>BBMP HOUSE TAX AWARENESS PORTAL</h1>
+            <h1>HOUSE TAX AWARENESS PORTAL</h1>
             <p className="hero-tagline">Understand. Pay Digitally. Stay Informed.</p>
             <p className="hero-desc">
               Property tax is a vital source of funding for Bengaluru&apos;s roads, street lighting,
@@ -147,8 +147,8 @@ export default function HomePage() {
             </svg>
 
             <div className="alert alert-info" style={{ marginBottom: 0, fontSize: '0.84rem' }}>
-              <strong>Notice:</strong> This is an RNSIT student community project. No actual money is
-              collected and sample property records are strictly for demonstration.
+              <strong>Notice:</strong> This portal runs in demonstration mode only. No actual money
+              is collected and sample property records are strictly for educational use.
             </div>
           </div>
         </div>

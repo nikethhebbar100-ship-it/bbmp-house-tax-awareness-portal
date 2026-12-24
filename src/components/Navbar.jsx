@@ -18,62 +18,53 @@ export default function Navbar() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <>
-      <div className="demo-top-banner" role="banner">
-        <span className="demo-pill">STUDENT COMMUNITY PROJECT – DEMO MODE</span>
-        <span>
-          RNS Institute of Technology (RNSIT) · Dept. of ECE · 3rd Semester · Educational Demo Only
-        </span>
-      </div>
+    <header className="navbar">
+      <div className="container navbar-inner">
+        <NavLink to="/" className="brand" onClick={closeMenu}>
+          <div className="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <path d="M3 10.5L12 3l9 7.5" />
+              <path d="M5 9.5V20h14V9.5" />
+              <path d="M9 20v-6h6v6" />
+            </svg>
+          </div>
+          <div>
+            <div className="brand-title">House Tax Awareness Portal</div>
+            <div className="brand-sub">Digital Awareness &amp; Demo Payment Portal</div>
+          </div>
+        </NavLink>
 
-      <header className="navbar">
-        <div className="container navbar-inner">
-          <NavLink to="/" className="brand" onClick={closeMenu}>
-            <div className="brand-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                <path d="M3 10.5L12 3l9 7.5" />
-                <path d="M5 9.5V20h14V9.5" />
-                <path d="M9 20v-6h6v6" />
-              </svg>
-            </div>
-            <div>
-              <div className="brand-title">BBMP House Tax Awareness Portal</div>
-              <div className="brand-sub">RNSIT Student Project · Demo Simulation</div>
-            </div>
-          </NavLink>
+        <button
+          type="button"
+          className="mobile-menu-btn"
+          aria-expanded={menuOpen}
+          aria-label="Toggle navigation menu"
+          onClick={() => setMenuOpen((prev) => !prev)}
+        >
+          {menuOpen ? '✕ Close' : '☰ Menu'}
+        </button>
 
-          <button
-            type="button"
-            className="mobile-menu-btn"
-            aria-expanded={menuOpen}
-            aria-label="Toggle navigation menu"
-            onClick={() => setMenuOpen((prev) => !prev)}
-          >
-            {menuOpen ? '✕ Close' : '☰ Menu'}
-          </button>
-
-          <nav className={`nav-links ${menuOpen ? 'open' : ''}`} aria-label="Main navigation">
-            {NAV_ITEMS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                onClick={closeMenu}
-                className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-              >
-                {item.label}
-              </NavLink>
-            ))}
+        <nav className={`nav-links ${menuOpen ? 'open' : ''}`} aria-label="Main navigation">
+          {NAV_ITEMS.map((item) => (
             <NavLink
-              to="/admin"
+              key={item.to}
+              to={item.to}
+              end={item.end}
               onClick={closeMenu}
-              className={({ isActive }) => `nav-link nav-admin-link ${isActive ? 'active' : ''}`}
+              className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
             >
-              Admin Login
+              {item.label}
             </NavLink>
-          </nav>
-        </div>
-      </header>
-    </>
+          ))}
+          <NavLink
+            to="/admin"
+            onClick={closeMenu}
+            className={({ isActive }) => `nav-link nav-admin-link ${isActive ? 'active' : ''}`}
+          >
+            Admin Login
+          </NavLink>
+        </nav>
+      </div>
+    </header>
   );
 }

@@ -15,29 +15,29 @@ export function downloadDemoReceipt({ payment, property }) {
 
   // Top Header Band
   doc.setFillColor(29, 78, 216);
-  doc.rect(0, 0, 210, 34, 'F');
+  doc.rect(0, 0, 210, 32, 'F');
 
   doc.setTextColor(255, 255, 255);
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(17);
-  doc.text('BBMP HOUSE TAX AWARENESS PORTAL', 105, 14, { align: 'center' });
+  doc.setFontSize(18);
+  doc.text('HOUSE TAX AWARENESS PORTAL', 105, 14, { align: 'center' });
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(10);
-  doc.text('RNS Institute of Technology (RNSIT) - Dept. of ECE | Community Project (Sem III)', 105, 22, {
+  doc.text('Digital Awareness & Simulated Online Tax Payment Portal', 105, 22, {
     align: 'center'
   });
   doc.setFont('helvetica', 'bold');
-  doc.text('STUDENT COMMUNITY PROJECT - DEMO MODE', 105, 29, { align: 'center' });
+  doc.text('EDUCATIONAL DEMO MODE', 105, 28, { align: 'center' });
 
   // Warning Banner
   doc.setFillColor(254, 242, 242);
   doc.setDrawColor(220, 38, 38);
-  doc.rect(14, 42, 182, 14, 'FD');
+  doc.rect(14, 40, 182, 14, 'FD');
   doc.setTextColor(185, 28, 28);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
-  doc.text('DEMO RECEIPT - NOT VALID FOR ACTUAL TAX PAYMENT', 105, 51, { align: 'center' });
+  doc.text('DEMO RECEIPT - NOT VALID FOR ACTUAL TAX PAYMENT', 105, 49, { align: 'center' });
 
   // Diagonal Watermark
   doc.saveGraphicsState();
@@ -51,15 +51,15 @@ export function downloadDemoReceipt({ payment, property }) {
   doc.setTextColor(15, 23, 42);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(14);
-  doc.text('SIMULATED ONLINE PAYMENT RECEIPT', 14, 70);
+  doc.text('SIMULATED ONLINE PAYMENT RECEIPT', 14, 68);
 
   doc.setDrawColor(203, 213, 225);
-  doc.line(14, 74, 196, 74);
+  doc.line(14, 72, 196, 72);
 
   // Details Table
   const rows = [
-    ['Website Name', 'BBMP House Tax Awareness Portal'],
-    ['Project Label', 'RNSIT Student Community Project - Demo Mode'],
+    ['Website Name', 'House Tax Awareness Portal'],
+    ['Portal Mode', 'Educational Demonstration - Sample Data Only'],
     ['Sample Property ID', property?.property_id || payment.property_id],
     ['Sample Owner Name', property?.owner_name || 'Sample Resident'],
     ['Assessment Year', property?.assessment_year || '2026-27'],
@@ -71,7 +71,7 @@ export function downloadDemoReceipt({ payment, property }) {
     ['Payment Status', payment.payment_status]
   ];
 
-  let y = 84;
+  let y = 82;
   rows.forEach(([label, value], index) => {
     if (index % 2 === 0) {
       doc.setFillColor(248, 250, 252);
@@ -106,12 +106,12 @@ export function downloadDemoReceipt({ payment, property }) {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9);
   doc.text(
-    'This receipt is generated solely for educational demonstration in an RNSIT 3rd Semester ECE',
+    'This receipt is generated solely for educational demonstration on the House Tax Awareness Portal.',
     18,
     y + 23
   );
   doc.text(
-    'community project. No real money was collected. Pay official taxes at: https://bbmptax.karnataka.gov.in/',
+    'No real money was collected. Pay official taxes at: https://bbmptax.karnataka.gov.in/',
     18,
     y + 29
   );

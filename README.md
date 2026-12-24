@@ -1,13 +1,10 @@
-# BBMP House Tax Awareness Portal (Demo Mode)
+# House Tax Awareness Portal (Demo Mode)
 
-**RNS Institute of Technology (RNSIT)**  
-**Department:** Electronics and Communication Engineering  
-**Academic Term:** Community Project – Semester III  
-**Project Title:** House Tax Collection Through Digital Media  
-**Proposed Topic:** Tax Awareness Gap Survey  
+**Focus:** House Tax Collection Through Digital Media  
+**Topic:** Tax Awareness Gap Survey  
 
-> **STUDENT COMMUNITY PROJECT – DEMO MODE**  
-> This website is an educational student project. No actual property tax or money is collected. For genuine BBMP payments, visit [https://bbmptax.karnataka.gov.in/](https://bbmptax.karnataka.gov.in/).
+> **DEMO MODE – EDUCATIONAL PORTAL**  
+> This website operates in demonstration mode. No actual property tax or money is collected. For genuine Bengaluru property tax payments, visit [https://bbmptax.karnataka.gov.in/](https://bbmptax.karnataka.gov.in/).
 
 ---
 

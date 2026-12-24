@@ -126,8 +126,8 @@ export default function PaymentStatusPage() {
         <div className="container">
           <div className="alert alert-info">
             <strong>Demonstration Notice:</strong> All displayed transactions, statuses, and
-            balances are demonstration records for an RNSIT student project and do not represent
-            official BBMP payments.
+            balances are demonstration records for educational use and do not represent official
+            government tax payments.
           </div>
 
           <div className="card" style={{ marginBottom: '1.5rem' }}>

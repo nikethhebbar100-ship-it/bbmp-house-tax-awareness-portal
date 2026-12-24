@@ -10,7 +10,7 @@ export async function handler() {
     },
     body: JSON.stringify({
       ok: true,
-      service: 'bbmp-house-tax-awareness-portal-demo',
+      service: 'house-tax-awareness-portal-demo',
       demo_mode: true,
       backend_configured: hasUrl && hasServiceKey
     })

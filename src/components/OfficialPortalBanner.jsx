@@ -26,7 +26,7 @@ export default function OfficialPortalBanner() {
                 rel="noopener noreferrer"
                 className="btn btn-primary"
               >
-                Visit Official BBMP Property Tax Portal ↗
+                Visit Official Property Tax Portal ↗
               </a>
             </div>
           </div>

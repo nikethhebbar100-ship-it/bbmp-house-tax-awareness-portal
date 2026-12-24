@@ -339,7 +339,7 @@ export default function PayTaxPage() {
               </div>
 
               <div className="alert alert-info" style={{ fontSize: '0.88rem' }}>
-                <strong>Privacy &amp; Security Notice:</strong> Because this is a college community
+                <strong>Privacy &amp; Security Notice:</strong> Because this is an educational
                 demonstration, no card numbers, CVVs, UPI PINs, or bank passwords are asked or
                 stored.
               </div>

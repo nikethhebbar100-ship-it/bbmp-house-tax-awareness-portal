@@ -6,7 +6,7 @@ const TAX_TOPICS = [
   {
     number: '01',
     title: 'What is house/property tax?',
-    body: 'House or property tax is an annual local tax levied by municipal authorities (such as BBMP in Bengaluru) on residential and commercial buildings as well as vacant land within city limits.'
+    body: 'House or property tax is an annual local tax levied by municipal authorities in Bengaluru on residential and commercial buildings as well as vacant land within city limits.'
   },
   {
     number: '02',
@@ -31,7 +31,7 @@ const TAX_TOPICS = [
   {
     number: '06',
     title: 'Due dates and late payment penalties',
-    body: 'BBMP announces official assessment schedules, early-payment rebates (when applicable), due dates, and interest/penalty rules each year. Illustrative Example Only: If a sample annual tax is Rs. 2,500 and is paid after the official deadline, municipal rules typically apply a monthly percentage penalty on the unpaid amount. Always verify exact current-year dates and rates directly on the official portal (bbmptax.karnataka.gov.in).'
+    body: 'Municipal authorities announce official assessment schedules, early-payment rebates (when applicable), due dates, and interest/penalty rules each year. Illustrative Example Only: If a sample annual tax is Rs. 2,500 and is paid after the official deadline, municipal rules typically apply a monthly percentage penalty on the unpaid amount. Always verify exact current-year dates and rates directly on the official Bengaluru property tax portal.'
   },
   {
     number: '07',
@@ -51,7 +51,7 @@ const DIGITAL_AWARENESS_POINTS = [
   },
   {
     title: 'How Online Payment Methods Work',
-    text: 'Residents can pay via UPI (scan/UPI ID approval on mobile apps), Debit/Credit Cards (card authorization + OTP), or Net Banking (secure bank login redirect). In this student portal, these methods are safely simulated without collecting real credentials.'
+    text: 'Residents can pay via UPI (scan/UPI ID approval on mobile apps), Debit/Credit Cards (card authorization + OTP), or Net Banking (secure bank login redirect). In this demonstration portal, these methods are safely simulated without collecting real credentials.'
   },
   {
     title: 'Common Difficulties Faced by Residents',
@@ -119,16 +119,16 @@ export default function AboutTaxPage() {
           </div>
 
           <div className="alert alert-info" style={{ marginTop: '1.5rem' }}>
-            <strong>Note on Official Rules &amp; Rates:</strong> This student educational portal does
-            not publish or invent official BBMP tax rates, zone classifications, rebate percentages,
-            or penalty schedules. Please refer to{' '}
+            <strong>Note on Official Rules &amp; Rates:</strong> This educational demonstration portal
+            does not publish or invent official municipal tax rates, zone classifications, rebate
+            percentages, or penalty schedules. Please refer to the{' '}
             <a
               href="https://bbmptax.karnataka.gov.in/"
               target="_blank"
               rel="noopener noreferrer"
               style={{ textDecoration: 'underline', fontWeight: 700 }}
             >
-              bbmptax.karnataka.gov.in
+              Official Property Tax Portal
             </a>{' '}
             for official notifications.
           </div>

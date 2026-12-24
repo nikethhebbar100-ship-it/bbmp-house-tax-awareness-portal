@@ -111,8 +111,8 @@ export default function PropertySearchPage() {
         <div className="container">
           <div className="alert alert-warning">
             <strong>SAMPLE DATA NOTICE:</strong> All property records shown on this portal
-            (DEMO10001, DEMO10002, DEMO10003) are fictional sample records for an RNSIT student
-            project. These are <strong>not</strong> actual BBMP property records.
+            (DEMO10001, DEMO10002, DEMO10003) are fictional sample records for demonstration
+            purposes only. These are <strong>not</strong> actual government property records.
           </div>
 
           <div className="card" style={{ marginBottom: '1.75rem' }}>

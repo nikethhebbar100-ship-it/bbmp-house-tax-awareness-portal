@@ -123,8 +123,8 @@ export default function SurveyPage() {
         <div className="container">
           <h1>House Tax Awareness Gap Survey</h1>
           <p>
-            Help RNSIT Semester III ECE students measure resident awareness of property tax rules
-            and digital payment adoption.
+            Participate in our brief survey to help measure resident awareness of property tax
+            rules and digital payment adoption.
           </p>
         </div>
       </div>
@@ -132,16 +132,14 @@ export default function SurveyPage() {
       <section className="section">
         <div className="container" style={{ maxWidth: '820px' }}>
           <div className="alert alert-info">
-            <strong>Community Survey:</strong> All responses are stored directly in Supabase for
-            our academic Tax Awareness Gap Survey analysis. No personal contact details are
-            collected.
+            <strong>Awareness Survey:</strong> All responses are stored directly in Supabase for
+            Tax Awareness Gap Survey analysis. No personal contact details are collected.
           </div>
 
           {submitted && (
             <div className="alert alert-success" role="status">
               <strong>Thank you! Your survey response has been saved to Supabase.</strong> Your
-              feedback contributes directly to our RNSIT Community Project research on digital tax
-              awareness.
+              feedback contributes directly to digital house tax awareness research.
             </div>
           )}
 

@@ -7,17 +7,17 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div>
-            <h4>BBMP House Tax Awareness Portal</h4>
+            <h4>House Tax Awareness Portal</h4>
             <p style={{ margin: '0 0 0.75rem', fontSize: '0.88rem' }}>
-              RNS Institute of Technology (RNSIT) — Department of Electronics and Communication
-              Engineering (Semester III Community Project).
+              An educational web portal designed to help residents understand property tax and
+              practice online tax payment workflows safely.
             </p>
             <p style={{ margin: '0 0 0.75rem', fontSize: '0.85rem' }}>
-              <strong>Project Title:</strong> House Tax Collection Through Digital Media
+              <strong>Focus:</strong> House Tax Collection Through Digital Media
               <br />
-              <strong>Proposed Topic:</strong> Tax Awareness Gap Survey
+              <strong>Survey:</strong> Tax Awareness Gap Survey
             </p>
-            <span className="demo-pill">STUDENT COMMUNITY PROJECT – DEMO MODE</span>
+            <span className="demo-pill">DEMO MODE – EDUCATIONAL PORTAL</span>
           </div>
 
           <div>
@@ -37,8 +37,8 @@ export default function Footer() {
           <div>
             <h4>Official Tax Payment</h4>
             <p style={{ margin: '0 0 0.75rem', fontSize: '0.85rem' }}>
-              This website is an educational student project and does not collect real property tax.
-              For actual payments, use the official Government of Karnataka BBMP portal:
+              This website operates in demonstration mode and does not collect real property tax.
+              For actual payments, use the official Bengaluru municipal property tax portal:
             </p>
             <a
               href="https://bbmptax.karnataka.gov.in/"
@@ -46,14 +46,14 @@ export default function Footer() {
               rel="noopener noreferrer"
               className="btn btn-secondary btn-sm"
             >
-              Visit Official BBMP Portal ↗
+              Visit Official Property Tax Portal ↗
             </a>
           </div>
         </div>
 
         <div className="footer-bottom">
           <span>
-            RNSIT Community Project · Not an official BBMP government website.
+            House Tax Awareness Portal · Educational Demonstration Only.
           </span>
           <span>Sample property data &amp; simulated payments only.</span>
         </div>
