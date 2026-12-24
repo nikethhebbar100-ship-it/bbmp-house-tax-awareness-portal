@@ -21,8 +21,10 @@ export async function handler(event) {
 
   const supabaseUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const processorSecret = process.env.DEMO_PROCESSOR_SECRET;
+  const anonJwt = process.env.SUPABASE_ANON_JWT;
 
-  if (!supabaseUrl || !serviceRoleKey) {
+  if (!supabaseUrl || (!serviceRoleKey && (!processorSecret || !anonJwt))) {
     return jsonResponse(500, {
       ok: false,
       code: 'CONFIG_MISSING',
@@ -68,44 +70,66 @@ export async function handler(event) {
   }
 
   try {
-    const supabaseAdmin = createClient(supabaseUrl, serviceRoleKey, {
-      auth: { persistSession: false, autoRefreshToken: false }
-    });
+    if (serviceRoleKey) {
+      const supabaseAdmin = createClient(supabaseUrl, serviceRoleKey, {
+        auth: { persistSession: false, autoRefreshToken: false }
+      });
 
-    const { data, error } = await supabaseAdmin.rpc('process_demo_payment', {
-      p_property_id: propertyId,
-      p_payment_method: paymentMethod,
-      p_simulate_outcome: simulateOutcome,
-      p_idempotency_key: idempotencyKey
-    });
+      const { data, error } = await supabaseAdmin.rpc('process_demo_payment', {
+        p_property_id: propertyId,
+        p_payment_method: paymentMethod,
+        p_simulate_outcome: simulateOutcome,
+        p_idempotency_key: idempotencyKey
+      });
 
-    if (error) {
-      return jsonResponse(500, {
-        ok: false,
-        code: 'DB_ERROR',
-        message: error.message || 'Database error while processing demo payment.'
+      if (error) {
+        return jsonResponse(500, {
+          ok: false,
+          code: 'DB_ERROR',
+          message: error.message || 'Database error while processing demo payment.'
+        });
+      }
+
+      if (!data || data.ok === false) {
+        const code = data?.code || 'PROCESSING_ERROR';
+        const status = code === 'NOT_FOUND' ? 404 : code === 'ALREADY_PAID' ? 409 : 400;
+        return jsonResponse(status, {
+          ok: false,
+          code,
+          message: data?.message || 'Unable to process demo payment.',
+          property: data?.property || null
+        });
+      }
+
+      return jsonResponse(200, {
+        ok: true,
+        demo_mode: true,
+        duplicate: Boolean(data.duplicate),
+        message: data.message,
+        payment: data.payment,
+        property: data.property
       });
     }
 
-    if (!data || data.ok === false) {
-      const code = data?.code || 'PROCESSING_ERROR';
-      const status = code === 'NOT_FOUND' ? 404 : code === 'ALREADY_PAID' ? 409 : 400;
-      return jsonResponse(status, {
-        ok: false,
-        code,
-        message: data?.message || 'Unable to process demo payment.',
-        property: data?.property || null
-      });
-    }
-
-    return jsonResponse(200, {
-      ok: true,
-      demo_mode: true,
-      duplicate: Boolean(data.duplicate),
-      message: data.message,
-      payment: data.payment,
-      property: data.property
+    // Authenticated server-to-server call to Supabase Edge Function
+    const edgeRes = await fetch(`${supabaseUrl}/functions/v1/process-demo-payment`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${anonJwt}`,
+        apikey: anonJwt,
+        'x-processor-secret': processorSecret
+      },
+      body: JSON.stringify({
+        property_id: propertyId,
+        payment_method: paymentMethod,
+        simulate_outcome: simulateOutcome,
+        idempotency_key: idempotencyKey
+      })
     });
+
+    const edgePayload = await edgeRes.json().catch(() => ({}));
+    return jsonResponse(edgeRes.status, edgePayload);
   } catch (err) {
     return jsonResponse(500, {
       ok: false,
